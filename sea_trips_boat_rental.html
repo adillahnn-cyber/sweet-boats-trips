@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sea Trips - Boat Rental</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #1a8cff;
+            --dark-blue: #0059b3;
+            --light-blue: #4db8ff;
+            --navy: #003366;
+            --white: #ffffff;
+            --gray: #f5f7fa;
+            --text-dark: #1a1a2e;
+            --text-gray: #6b7280;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .navbar.scrolled .nav-links a,
+        .navbar.scrolled .logo-text {
+            color: var(--navy);
+        }
+
+        .navbar.scrolled .nav-links a:hover {
+            color: var(--primary-blue);
+        }
+
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+        }
+
+        .logo-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .logo-text {
+            color: white;
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .logo-text span {
+            font-weight: 300;
+            display: block;
+            font-size: 0.65rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-top: -5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--light-blue);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--navy);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            color: white;
+            box-shadow: 0 4px 15px rgba(26, 140, 255, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(26, 140, 255, 0.5);
+        }
+
+        .navbar.scrolled .btn-outline {
+            color: var(--navy);
+            border-color: var(--navy);
+        }
+
+        .navbar.scrolled .btn-outline:hover {
+            background: var(--navy);
+            color: white;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(180deg, #0066cc 0%, #004d99 40%, #003366 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            color: white;
+            max-width: 900px;
+            padding: 0 20px;
+            margin-top: -80px;
+        }
+
+        .hero-logo {
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 30px;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-bottom: 35px;
+            opacity: 0.9;
+        }
+
+        /* ===== ANIMATED WAVES ===== */
+        .waves-container {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 200px;
+            z-index: 5;
+            overflow: hidden;
+        }
+
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 200%;
+            height: 100%;
+            background-repeat: repeat-x;
+            background-position: 0 bottom;
+            transform-origin: center bottom;
+        }
+
+        .wave-1 {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 88.7'%3E%3Cpath d='M800 56.9c-155.5 0-204.9-50-405.5-49.9-200 0-250 49.9-394.5 49.9v31.8h800v-.2-31.6z' fill='%23003366'/%3E%3C/svg%3E");
+            animation: waveMove 25s linear infinite;
+            z-index: 3;
+            opacity: 0.9;
+            bottom: -10px;
+        }
+
+        .wave-2 {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 88.7'%3E%3Cpath d='M800 56.9c-155.5 0-204.9-50-405.5-49.9-200 0-250 49.9-394.5 49.9v31.8h800v-.2-31.6z' fill='%23004d99'/%3E%3C/svg%3E");
+            animation: waveMove 20s linear infinite reverse;
+            z-index: 2;
+            opacity: 0.7;
+            bottom: -5px;
+            height: 180px;
+        }
+
+        .wave-3 {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 88.7'%3E%3Cpath d='M800 56.9c-155.5 0-204.9-50-405.5-49.9-200 0-250 49.9-394.5 49.9v31.8h800v-.2-31.6z' fill='%231a8cff'/%3E%3C/svg%3E");
+            animation: waveMove 15s linear infinite;
+            z-index: 1;
+            opacity: 0.4;
+            bottom: 0;
+            height: 160px;
+        }
+
+        @keyframes waveMove {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Wave particles/sparkles */
+        .wave-particles {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 250px;
+            z-index: 6;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            animation: particleFloat 3s ease-in-out infinite;
+        }
+
+        .particle:nth-child(1) { left: 10%; bottom: 20px; animation-delay: 0s; }
+        .particle:nth-child(2) { left: 20%; bottom: 40px; animation-delay: 0.5s; width: 4px; height: 4px; }
+        .particle:nth-child(3) { left: 35%; bottom: 15px; animation-delay: 1s; }
+        .particle:nth-child(4) { left: 50%; bottom: 50px; animation-delay: 1.5s; width: 8px; height: 8px; }
+        .particle:nth-child(5) { left: 65%; bottom: 25px; animation-delay: 0.3s; }
+        .particle:nth-child(6) { left: 75%; bottom: 45px; animation-delay: 0.8s; width: 3px; height: 3px; }
+        .particle:nth-child(7) { left: 85%; bottom: 30px; animation-delay: 1.2s; }
+        .particle:nth-child(8) { left: 95%; bottom: 55px; animation-delay: 0.2s; width: 5px; height: 5px; }
+        .particle:nth-child(9) { left: 5%; bottom: 60px; animation-delay: 1.8s; }
+        .particle:nth-child(10) { left: 45%; bottom: 35px; animation-delay: 2.2s; width: 4px; height: 4px; }
+
+        @keyframes particleFloat {
+            0%, 100% { 
+                transform: translateY(0) scale(1); 
+                opacity: 0.6; 
+            }
+            50% { 
+                transform: translateY(-30px) scale(1.5); 
+                opacity: 1; 
+            }
+        }
+
+        /* ===== SEARCH BAR ===== */
+        .search-box {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 900px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 20;
+        }
+
+        .search-field {
+            flex: 1;
+            min-width: 200px;
+            text-align: left;
+        }
+
+        .search-field label {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--text-gray);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .search-field input, .search-field select {
+            width: 100%;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 12px 15px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .search-field input:focus, .search-field select:focus {
+            border-color: var(--primary-blue);
+        }
+
+        .search-btn {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            color: white;
+            border: none;
+            border-radius: 15px;
+            padding: 15px 40px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(26, 140, 255, 0.4);
+        }
+
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(26, 140, 255, 0.5);
+        }
+
+        /* ===== STATS ===== */
+        .stats {
+            background: var(--gray);
+            padding: 60px 0;
+        }
+
+        .stats-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            font-weight: 800;
+        }
+
+        .stat-item p {
+            color: var(--text-gray);
+            font-weight: 500;
+            margin-top: 5px;
+        }
+
+        /* ===== SECTIONS ===== */
+        .section {
+            padding: 80px 0;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding-left: 30px;
+            padding-right: 30px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 15px;
+        }
+
+        .section-header p {
+            color: var(--text-gray);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ===== BOAT CARDS ===== */
+        .boats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .boat-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .boat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .boat-img {
+            height: 220px;
+            background: linear-gradient(135deg, var(--light-blue), var(--primary-blue));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .boat-img::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 50%;
+            background: linear-gradient(to top, rgba(0,0,0,0.4), transparent);
+        }
+
+        .boat-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(255,255,255,0.9);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--navy);
+            z-index: 2;
+        }
+
+        .boat-price {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            color: white;
+            font-weight: 700;
+            font-size: 1.3rem;
+            z-index: 2;
+        }
+
+        .boat-price span {
+            font-size: 0.8rem;
+            font-weight: 400;
+            opacity: 0.8;
+        }
+
+        .boat-info {
+            padding: 20px;
+        }
+
+        .boat-info h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+
+        .boat-meta {
+            display: flex;
+            gap: 15px;
+            color: var(--text-gray);
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+        }
+
+        .boat-meta i {
+            color: var(--primary-blue);
+            margin-right: 5px;
+        }
+
+        .boat-rating {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stars {
+            color: #fbbf24;
+        }
+
+        .rating-text {
+            color: var(--text-gray);
+            font-size: 0.85rem;
+        }
+
+        /* ===== CATEGORIES ===== */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-blue);
+            box-shadow: 0 10px 30px rgba(26, 140, 255, 0.15);
+        }
+
+        .cat-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--light-blue), var(--primary-blue));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            color: white;
+            font-size: 1.8rem;
+        }
+
+        .category-card h3 {
+            font-size: 1.1rem;
+            color: var(--navy);
+            margin-bottom: 5px;
+        }
+
+        .category-card p {
+            color: var(--text-gray);
+            font-size: 0.85rem;
+        }
+
+        /* ===== HOW IT WORKS ===== */
+        .how-it-works {
+            background: linear-gradient(135deg, var(--navy), #002244);
+            color: white;
+            padding: 80px 0;
+        }
+
+        .how-it-works .section-header h2,
+        .how-it-works .section-header p {
+            color: white;
+        }
+
+        .how-it-works .section-header p {
+            opacity: 0.8;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-num {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--light-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin: 0 auto 20px;
+            box-shadow: 0 5px 20px rgba(26, 140, 255, 0.4);
+        }
+
+        .step h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .step p {
+            opacity: 0.8;
+            font-size: 0.95rem;
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .user-info h4 {
+            font-size: 1rem;
+            color: var(--navy);
+        }
+
+        .user-info p {
+            font-size: 0.8rem;
+            color: var(--text-gray);
+        }
+
+        .testimonial-text {
+            color: var(--text-gray);
+            line-height: 1.7;
+            font-style: italic;
+        }
+
+        /* ===== CTA ===== */
+        .cta {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            padding: 80px 0;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></svg>');
+            background-size: 50px 50px;
+            animation: rotate 60s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        .cta-btn {
+            background: white;
+            color: var(--primary-blue);
+            border: none;
+            border-radius: 30px;
+            padding: 15px 50px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--navy);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-grid {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand .logo-text {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .footer-brand p {
+            opacity: 0.7;
+            line-height: 1.7;
+            font-size: 0.9rem;
+        }
+
+        .footer-links h4 {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: var(--light-blue);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--light-blue);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary-blue);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 30px;
+            text-align: center;
+            opacity: 0.6;
+            font-size: 0.85rem;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 968px) {
+            .nav-links { display: none; }
+            .stats-container { grid-template-columns: repeat(2, 1fr); }
+            .steps-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .hero h1 { font-size: 2.5rem; }
+            .hero-content { margin-top: -50px; }
+        }
+
+        @media (max-width: 640px) {
+            .stats-container { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .search-box { flex-direction: column; }
+            .search-field { width: 100%; }
+            .hero h1 { font-size: 2rem; }
+            .hero-content { margin-top: 0; }
+            .waves-container { height: 120px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="logoGradNav" x1="0%" y1="100%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:#003d7a"/>
+                                <stop offset="50%" style="stop-color:#0066cc"/>
+                                <stop offset="100%" style="stop-color:#1a8cff"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Main wave curl - top right -->
+                        <path d="M105 25 C125 20, 145 35, 140 55 C135 75, 115 70, 110 90 C105 110, 120 120, 125 135 C130 150, 115 165, 100 155 C85 145, 80 125, 90 110 C100 95, 115 100, 115 80 C115 60, 95 55, 95 40 C95 25, 105 25, 105 25Z" fill="url(#logoGradNav)"/>
+                        <!-- Second wave - middle -->
+                        <path d="M85 45 C100 40, 115 55, 110 75 C105 95, 90 90, 85 110 C80 130, 95 140, 100 155 C105 170, 90 180, 75 170 C60 160, 55 140, 65 125 C75 110, 90 115, 90 95 C90 75, 75 70, 75 55 C75 40, 85 45, 85 45Z" fill="url(#logoGradNav)" opacity="0.85"/>
+                        <!-- Third wave - left -->
+                        <path d="M65 65 C80 60, 95 75, 90 95 C85 115, 70 110, 65 130 C60 150, 75 160, 80 175 C85 190, 70 195, 55 185 C40 175, 35 155, 45 140 C55 125, 70 130, 70 110 C70 90, 55 85, 55 70 C55 55, 65 65, 65 65Z" fill="url(#logoGradNav)" opacity="0.7"/>
+                        <!-- Bottom flowing waves -->
+                        <path d="M50 140 C70 135, 90 145, 110 140 C130 135, 150 145, 170 140 C175 145, 165 155, 150 160 C135 165, 115 155, 95 160 C75 165, 55 155, 40 160 C35 155, 45 145, 50 140Z" fill="#1a8cff" opacity="0.6"/>
+                        <path d="M45 155 C65 150, 85 160, 105 155 C125 150, 145 160, 165 155 C170 160, 160 170, 145 175 C130 180, 110 170, 90 175 C70 180, 50 170, 35 175 C30 170, 40 160, 45 155Z" fill="#4db8ff" opacity="0.5"/>
+                        <path d="M40 170 C60 165, 80 175, 100 170 C120 165, 140 175, 160 170 C165 175, 155 185, 140 190 C125 195, 105 185, 85 190 C65 195, 45 185, 30 190 C25 185, 35 175, 40 170Z" fill="#66ccff" opacity="0.4"/>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    SEA TRIPS
+                    <span>Boat Rental</span>
+                </div>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#boats">Boats</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#how">How it Works</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+            </ul>
+
+            <div class="nav-buttons">
+                <button class="btn btn-outline">List Your Boat</button>
+                <button class="btn btn-primary">Sign In</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-logo">
+                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="logoGradHero" x1="0%" y1="100%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#003d7a"/>
+                            <stop offset="50%" style="stop-color:#0066cc"/>
+                            <stop offset="100%" style="stop-color:#1a8cff"/>
+                        </linearGradient>
+                        <linearGradient id="logoGradHeroLight" x1="0%" y1="100%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#0066cc"/>
+                            <stop offset="50%" style="stop-color:#1a8cff"/>
+                            <stop offset="100%" style="stop-color:#4db8ff"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Main wave curl - top right -->
+                    <path d="M105 25 C125 20, 145 35, 140 55 C135 75, 115 70, 110 90 C105 110, 120 120, 125 135 C130 150, 115 165, 100 155 C85 145, 80 125, 90 110 C100 95, 115 100, 115 80 C115 60, 95 55, 95 40 C95 25, 105 25, 105 25Z" fill="url(#logoGradHero)"/>
+                    <!-- Second wave - middle -->
+                    <path d="M85 45 C100 40, 115 55, 110 75 C105 95, 90 90, 85 110 C80 130, 95 140, 100 155 C105 170, 90 180, 75 170 C60 160, 55 140, 65 125 C75 110, 90 115, 90 95 C90 75, 75 70, 75 55 C75 40, 85 45, 85 45Z" fill="url(#logoGradHero)" opacity="0.85"/>
+                    <!-- Third wave - left -->
+                    <path d="M65 65 C80 60, 95 75, 90 95 C85 115, 70 110, 65 130 C60 150, 75 160, 80 175 C85 190, 70 195, 55 185 C40 175, 35 155, 45 140 C55 125, 70 130, 70 110 C70 90, 55 85, 55 70 C55 55, 65 65, 65 65Z" fill="url(#logoGradHero)" opacity="0.7"/>
+                    <!-- Bottom flowing waves -->
+                    <path d="M50 140 C70 135, 90 145, 110 140 C130 135, 150 145, 170 140 C175 145, 165 155, 150 160 C135 165, 115 155, 95 160 C75 165, 55 155, 40 160 C35 155, 45 145, 50 140Z" fill="#1a8cff" opacity="0.6"/>
+                    <path d="M45 155 C65 150, 85 160, 105 155 C125 150, 145 160, 165 155 C170 160, 160 170, 145 175 C130 180, 110 170, 90 175 C70 180, 50 170, 35 175 C30 170, 40 160, 45 155Z" fill="#4db8ff" opacity="0.5"/>
+                    <path d="M40 170 C60 165, 80 175, 100 170 C120 165, 140 175, 160 170 C165 175, 155 185, 140 190 C125 195, 105 185, 85 190 C65 195, 45 185, 30 190 C25 185, 35 175, 40 170Z" fill="#66ccff" opacity="0.4"/>
+                </svg>
+            </div>
+            <h1>Discover Your Perfect Boat</h1>
+            <p>Rent boats, yachts, and water experiences in Morocco</p>
+
+            <div class="search-box">
+                <div class="search-field">
+                    <label>Location</label>
+                    <input type="text" placeholder="Where to? (e.g. Mdiq, Tangier)">
+                </div>
+                <div class="search-field">
+                    <label>Date</label>
+                    <input type="date">
+                </div>
+                <div class="search-field">
+                    <label>Boat Type</label>
+                    <select>
+                        <option>All Types</option>
+                        <option>Motorboat</option>
+                        <option>Sailboat</option>
+                        <option>Yacht</option>
+                        <option>Jet Ski</option>
+                    </select>
+                </div>
+                <button class="search-btn">
+                    <i class="fas fa-search"></i> Search
+                </button>
+            </div>
+        </div>
+
+        <!-- ANIMATED WAVES -->
+        <div class="waves-container">
+            <div class="wave wave-1"></div>
+            <div class="wave wave-2"></div>
+            <div class="wave wave-3"></div>
+        </div>
+
+        <!-- WAVE PARTICLES -->
+        <div class="wave-particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats">
+        <div class="stats-container">
+            <div class="stat-item fade-in">
+                <h3>150+</h3>
+                <p>Boats Available</p>
+            </div>
+            <div class="stat-item fade-in">
+                <h3>50+</h3>
+                <p>Locations</p>
+            </div>
+            <div class="stat-item fade-in">
+                <h3>10k+</h3>
+                <p>Happy Renters</p>
+            </div>
+            <div class="stat-item fade-in">
+                <h3>4.9</h3>
+                <p>Average Rating</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED BOATS -->
+    <section class="section" id="boats">
+        <div class="section-header fade-in">
+            <h2>Featured Boats</h2>
+            <p>Hand-picked boats for your next adventure on the water</p>
+        </div>
+
+        <div class="boats-grid">
+            <div class="boat-card fade-in">
+                <div class="boat-img">
+                    <span class="boat-badge">Popular</span>
+                    <div class="boat-price">800 MAD<span>/hour</span></div>
+                </div>
+                <div class="boat-info">
+                    <h3>Luxury Yacht - 12m</h3>
+                    <div class="boat-meta">
+                        <span><i class="fas fa-user"></i> 8 guests</span>
+                        <span><i class="fas fa-map-marker-alt"></i> Mdiq</span>
+                    </div>
+                    <div class="boat-rating">
+                        <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+                        <span class="rating-text">4.9 (24 reviews)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="boat-card fade-in">
+                <div class="boat-img" style="background: linear-gradient(135deg, #00a8e8, #0077b6);">
+                    <span class="boat-badge">New</span>
+                    <div class="boat-price">500 MAD<span>/hour</span></div>
+                </div>
+                <div class="boat-info">
+                    <h3>Speed Boat - 8m</h3>
+                    <div class="boat-meta">
+                        <span><i class="fas fa-user"></i> 6 guests</span>
+                        <span><i class="fas fa-map-marker-alt"></i> Tangier</span>
+                    </div>
+                    <div class="boat-rating">
+                        <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></span>
+                        <span class="rating-text">4.7 (18 reviews)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="boat-card fade-in">
+                <div class="boat-img" style="background: linear-gradient(135deg, #48cae4, #0096c7);">
+                    <div class="boat-price">350 MAD<span>/hour</span></div>
+                </div>
+                <div class="boat-info">
+                    <h3>Fishing Boat - 6m</h3>
+                    <div class="boat-meta">
+                        <span><i class="fas fa-user"></i> 4 guests</span>
+                        <span><i class="fas fa-map-marker-alt"></i> Fnadaq</span>
+                    </div>
+                    <div class="boat-rating">
+                        <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+                        <span class="rating-text">5.0 (12 reviews)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="boat-card fade-in">
+                <div class="boat-img" style="background: linear-gradient(135deg, #90e0ef, #00b4d8);">
+                    <span class="boat-badge">Best Value</span>
+                    <div class="boat-price">250 MAD<span>/hour</span></div>
+                </div>
+                <div class="boat-info">
+                    <h3>Family Boat - 5m</h3>
+                    <div class="boat-meta">
+                        <span><i class="fas fa-user"></i> 5 guests</span>
+                        <span><i class="fas fa-map-marker-alt"></i> Mdiq</span>
+                    </div>
+                    <div class="boat-rating">
+                        <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+                        <span class="rating-text">4.8 (31 reviews)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="boat-card fade-in">
+                <div class="boat-img" style="background: linear-gradient(135deg, #0077b6, #023e8a);">
+                    <div class="boat-price">1,200 MAD<span>/hour</span></div>
+                </div>
+                <div class="boat-info">
+                    <h3>Party Yacht - 15m</h3>
+                    <div class="boat-meta">
+                        <span><i class="fas fa-user"></i> 15 guests</span>
+                        <span><i class="fas fa-map-marker-alt"></i> Tangier</span>
+                    </div>
+                    <div class="boat-rating">
+                        <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+                        <span class="rating-text">4.9 (8 reviews)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="boat-card fade-in">
+                <div class="boat-img" style="background: linear-gradient(135deg, #00b4d8, #0077b6);">
+                    <span class="boat-badge">Trending</span>
+                    <div class="boat-price">400 MAD<span>/hour</span></div>
+                </div>
+                <div class="boat-info">
+                    <h3>Sailboat - 10m</h3>
+                    <div class="boat-meta">
+                        <span><i class="fas fa-user"></i> 6 guests</span>
+                        <span><i class="fas fa-map-marker-alt"></i> Marina Smir</span>
+                    </div>
+                    <div class="boat-rating">
+                        <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></span>
+                        <span class="rating-text">4.6 (22 reviews)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="section" id="categories" style="background: var(--gray); margin: 0; max-width: 100%; padding: 80px 30px;">
+        <div class="section-header fade-in">
+            <h2>Browse by Category</h2>
+            <p>Find the perfect boat for any occasion</p>
+        </div>
+
+        <div class="categories-grid" style="max-width: 1300px; margin: 0 auto;">
+            <div class="category-card fade-in">
+                <div class="cat-icon"><i class="fas fa-ship"></i></div>
+                <h3>Motorboats</h3>
+                <p>45 boats available</p>
+            </div>
+
+            <div class="category-card fade-in">
+                <div class="cat-icon" style="background: linear-gradient(135deg, #00a8e8, #0077b6);"><i class="fas fa-wind"></i></div>
+                <h3>Sailboats</h3>
+                <p>28 boats available</p>
+            </div>
+
+            <div class="category-card fade-in">
+                <div class="cat-icon" style="background: linear-gradient(135deg, #48cae4, #0096c7);"><i class="fas fa-umbrella-beach"></i></div>
+                <h3>Yachts</h3>
+                <p>15 boats available</p>
+            </div>
+
+            <div class="category-card fade-in">
+                <div class="cat-icon" style="background: linear-gradient(135deg, #90e0ef, #00b4d8);"><i class="fas fa-water"></i></div>
+                <h3>Jet Skis</h3>
+                <p>32 boats available</p>
+            </div>
+
+            <div class="category-card fade-in">
+                <div class="cat-icon" style="background: linear-gradient(135deg, #0077b6, #023e8a);"><i class="fas fa-fish"></i></div>
+                <h3>Fishing</h3>
+                <p>20 boats available</p>
+            </div>
+
+            <div class="category-card fade-in">
+                <div class="cat-icon" style="background: linear-gradient(135deg, #00b4d8, #0077b6);"><i class="fas fa-users"></i></div>
+                <h3>Party Boats</h3>
+                <p>10 boats available</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how-it-works" id="how">
+        <div class="section-header fade-in">
+            <h2>How It Works</h2>
+            <p>Book your boat in 3 simple steps</p>
+        </div>
+
+        <div class="steps-grid">
+            <div class="step fade-in">
+                <div class="step-num">1</div>
+                <h3>Search & Compare</h3>
+                <p>Browse our fleet of boats and find the perfect match for your adventure</p>
+            </div>
+
+            <div class="step fade-in">
+                <div class="step-num">2</div>
+                <h3>Book & Pay</h3>
+                <p>Reserve your boat with secure online payment (50% deposit)</p>
+            </div>
+
+            <div class="step fade-in">
+                <div class="step-num">3</div>
+                <h3>Enjoy the Sea</h3>
+                <p>Get your boarding pass and enjoy an unforgettable experience</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section" id="reviews">
+        <div class="section-header fade-in">
+            <h2>What Our Customers Say</h2>
+            <p>Real experiences from real boaters</p>
+        </div>
+
+        <div class="testimonials-grid">
+            <div class="testimonial-card fade-in">
+                <div class="testimonial-header">
+                    <div class="avatar">AK</div>
+                    <div class="user-info">
+                        <h4>Ahmed K.</h4>
+                        <p>Mdiq, Morocco</p>
+                    </div>
+                </div>
+                <div class="stars" style="margin-bottom: 15px;">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">"Amazing experience! The booking process was smooth and the boat was exactly as described. Will definitely book again for next summer!"</p>
+            </div>
+
+            <div class="testimonial-card fade-in">
+                <div class="testimonial-header">
+                    <div class="avatar" style="background: linear-gradient(135deg, #00a8e8, #0077b6);">SR</div>
+                    <div class="user-info">
+                        <h4>Sarah R.</h4>
+                        <p>Casablanca, Morocco</p>
+                    </div>
+                </div>
+                <div class="stars" style="margin-bottom: 15px;">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">"We rented a yacht for a family celebration. The captain was professional and the views of the Mediterranean were breathtaking. Highly recommended!"</p>
+            </div>
+
+            <div class="testimonial-card fade-in">
+                <div class="testimonial-header">
+                    <div class="avatar" style="background: linear-gradient(135deg, #48cae4, #0096c7);">YM</div>
+                    <div class="user-info">
+                        <h4>Youssef M.</h4>
+                        <p>Tangier, Morocco</p>
+                    </div>
+                </div>
+                <div class="stars" style="margin-bottom: 15px;">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                </div>
+                <p class="testimonial-text">"Great service and fair prices. The WhatsApp confirmation and payment link made everything super easy. Sea Trips is the best boat rental in Morocco!"</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="cta-content">
+            <h2>Ready to Set Sail?</h2>
+            <p>Join thousands of happy boaters and book your perfect water adventure today</p>
+            <button class="cta-btn">Find Your Boat Now</button>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="logo" style="margin-bottom: 15px;">
+                    <div class="logo-icon" style="width: 40px; height: 40px;">
+                        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="logoGradFoot" x1="0%" y1="100%" x2="100%" y2="0%">
+                                    <stop offset="0%" style="stop-color:#003d7a"/>
+                                    <stop offset="50%" style="stop-color:#0066cc"/>
+                                    <stop offset="100%" style="stop-color:#1a8cff"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Main wave curl - top right -->
+                            <path d="M105 25 C125 20, 145 35, 140 55 C135 75, 115 70, 110 90 C105 110, 120 120, 125 135 C130 150, 115 165, 100 155 C85 145, 80 125, 90 110 C100 95, 115 100, 115 80 C115 60, 95 55, 95 40 C95 25, 105 25, 105 25Z" fill="url(#logoGradFoot)"/>
+                            <!-- Second wave - middle -->
+                            <path d="M85 45 C100 40, 115 55, 110 75 C105 95, 90 90, 85 110 C80 130, 95 140, 100 155 C105 170, 90 180, 75 170 C60 160, 55 140, 65 125 C75 110, 90 115, 90 95 C90 75, 75 70, 75 55 C75 40, 85 45, 85 45Z" fill="url(#logoGradFoot)" opacity="0.85"/>
+                            <!-- Third wave - left -->
+                            <path d="M65 65 C80 60, 95 75, 90 95 C85 115, 70 110, 65 130 C60 150, 75 160, 80 175 C85 190, 70 195, 55 185 C40 175, 35 155, 45 140 C55 125, 70 130, 70 110 C70 90, 55 85, 55 70 C55 55, 65 65, 65 65Z" fill="url(#logoGradFoot)" opacity="0.7"/>
+                            <!-- Bottom flowing waves -->
+                            <path d="M50 140 C70 135, 90 145, 110 140 C130 135, 150 145, 170 140 C175 145, 165 155, 150 160 C135 165, 115 155, 95 160 C75 165, 55 155, 40 160 C35 155, 45 145, 50 140Z" fill="#1a8cff" opacity="0.6"/>
+                            <path d="M45 155 C65 150, 85 160, 105 155 C125 150, 145 160, 165 155 C170 160, 160 170, 145 175 C130 180, 110 170, 90 175 C70 180, 50 170, 35 175 C30 170, 40 160, 45 155Z" fill="#4db8ff" opacity="0.5"/>
+                        </svg>
+                    </div>
+                    <div class="logo-text" style="color: white;">
+                        SEA TRIPS
+                        <span>Boat Rental</span>
+                    </div>
+                </div>
+                <p>Morocco's premier boat rental platform. Connecting you with the best boats and experiences along the beautiful Mediterranean coast.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Safety</a></li>
+                    <li><a href="#">Cancellation</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                    <li><a href="#">Sitemap</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Sea Trips Boat Rental. All rights reserved. Made with <i class="fas fa-heart" style="color: var(--primary-blue);"></i> in Morocco</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
